@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="קאהו">
+<meta name="theme-color" content="#2563c9">
+<title>קאהו פנסיון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, practical, calm — the helper of someone running a kennel with one friend
+   IDEA: the clipboard on the kennel gate: today's board, who is coming, who is leaving
+   PICTURE: the dog status board and the day split into morning, noon and evening rounds
+   COLOUR and TYPE: KHAU blue band, deep navy actions, cool white ground; Rubik + Heebo
+   LAYOUT: one column, phone first, bottom tab bar, sheets inside the page */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#0d1422);--card:light-dark(#ffffff,#152033);--ink:light-dark(#0f1d33,#e8f0ff);--mute:light-dark(#566985,#9fb1cc);--line:light-dark(#dbe5f3,#2a3850);--band:light-dark(#2563c9,#1d4f9f);--bandink:#ffffff;--plum:light-dark(#173f8f,#9cc0ff);--plumink:light-dark(#fff,#0b1a33);--ok:light-dark(#2f7d4f,#7fd3a0);--okbg:light-dark(#e3f4ea,#1d3527);--bad:light-dark(#b3261e,#ff8f86);--badbg:light-dark(#fde7e5,#3d1c19);--in:light-dark(#0b7a8a,#7fd8e6);--inbg:light-dark(#dff4f7,#12333a);--out:light-dark(#9a5b00,#f5c26b);--outbg:light-dark(#fdf0d9,#3a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;margin:0;line-height:1.15}
+h3{font-size:18px}
+.top{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) 22px}
+.top .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{text-align:center}
+.brand{display:flex;justify-content:center;align-items:baseline;gap:12px;font-family:Rubik;font-weight:700;font-size:clamp(32px,9vw,48px);line-height:1;margin-top:4px}
+.brand .en{letter-spacing:.06em}.brand .dot{font-size:.6em;opacity:.7}
+.kind{font:500 clamp(18px,5vw,22px) Rubik;letter-spacing:.3em;margin-top:6px;padding-inline-start:.3em}
+.top p{margin:10px 0 0;font-size:15px}
+.me{background:rgba(255,255,255,.2);border:0;border-radius:20px;min-height:36px;padding:0 10px;font:500 14px Heebo;color:var(--bandink);width:auto}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
+.meter{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;background:var(--bandink);border-radius:6px;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.alert{background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:500}
+.alert ul{margin:6px 0 0;padding-inline-start:18px;font-weight:400}
+.sec{font-family:Rubik;font-size:20px;margin:24px 0 2px;display:flex;justify-content:space-between;align-items:baseline}
+.sec small{font:400 14px Heebo;color:var(--mute)}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.mv{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.mv:first-of-type{border-top:0}
+.pill{flex:none;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:500;white-space:nowrap}
+.pi{background:var(--inbg);color:var(--in)}.po{background:var(--outbg);color:var(--out)}
+.day{font-weight:500;font-size:14px;color:var(--mute);margin:10px 0 2px}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.tile .nm{font-family:Rubik;font-weight:500;font-size:17px}
+.tile .rm{font-size:12px;color:var(--mute)}
+.dots{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:13px}
+.dt{display:flex;justify-content:space-between}
+.dt b{font-weight:500}.dt .y{color:var(--ok)}.dt .n{color:var(--bad)}.dt .w{color:var(--mute)}
+.tile.full{border-color:var(--ok);background:var(--okbg)}
+.round{margin-top:10px}
+.rh{display:flex;justify-content:space-between;align-items:center;font-family:Rubik;font-weight:500;font-size:17px;padding:4px 0}
+.rh span{font:400 14px Heebo;color:var(--mute)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.box{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:700}
+.task.done .box{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.task.done .tt{text-decoration:line-through;color:var(--mute)}
+.task.late .box{border-color:var(--bad)}
+.tm{font-family:Rubik;font-weight:700;white-space:nowrap}
+.tt{font-weight:500}.ti{font-size:14px;color:var(--mute)}
+.cat{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-inline-start:4px;font-weight:500;vertical-align:1px}
+.c-food{background:var(--outbg);color:var(--out)}.c-energy{background:var(--inbg);color:var(--in)}.c-med{background:var(--badbg);color:var(--bad)}.c-other{background:var(--line);color:var(--mute)}
+.by{font-size:12px;color:var(--ok)}
+.late-tag{color:var(--bad);font-size:13px;font-weight:500}
+button,.btn{font:500 16px Heebo,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.p,.btn.p{background:var(--plum);color:var(--plumink);border-color:var(--plum)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.tile:focus-visible,.task:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dog{display:flex;gap:12px;align-items:center;cursor:pointer}
+.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--band);color:var(--bandink);display:grid;place-items:center;font:700 20px Rubik}
+.dog .nm{font-weight:500;font-size:17px}
+.tag{font-size:13px;color:var(--mute)}
+.warn{color:var(--bad);font-size:13px;font-weight:500}
+label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+input,select,textarea{width:100%;font:16px Heebo,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;margin:0}.ck input{width:22px;min-height:22px}
+.chip{border-radius:20px;padding:6px 12px;font-size:14px;border:1px solid var(--line)}
+label.tg{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:22px;padding:0 14px;min-height:44px;font-size:15px;color:var(--ink);background:var(--card);cursor:pointer;margin:0;user-select:none;-webkit-tap-highlight-color:transparent}
+label.tg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+label.tg:has(input:checked){background:var(--band);border-color:var(--band);color:#fff}
+label.tg:has(input:checked)::before{content:'✓';font-weight:700}
+label.tg:has(input:focus-visible){outline:3px solid var(--plum);outline-offset:2px}
+label.tg.sm{min-height:38px;font-size:14px;padding:0 12px}
+label.tg.sm:has(input:checked){background:light-dark(#e3edff,#1c2c4a);border-color:var(--plum);color:var(--plum)}
+.ed{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--bg)}
+.ed b{font-family:Rubik;font-weight:500}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;height:44px;line-height:22px;text-align:right}
+input::-webkit-date-and-time-value{text-align:right;margin:0}
+.dlg{position:fixed;inset:0;background:rgba(5,15,35,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.dlg.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px max(4vw,16px) 24px}
+.sheet h2{font-size:24px;margin-bottom:6px}
+.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:10}
+.tabs{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0;margin:0 3px;border-radius:14px;color:var(--mute);text-decoration:none;font-weight:500;font-size:14px;min-height:56px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--plum);background:light-dark(#e3edff,#1c2c4a)}
+.tabs a.on span{font-weight:700}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+.ln{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:8px;align-items:center}
+.ln:first-child{border-top:0}
+.x{min-height:36px;padding:0 10px;font-size:14px}
+.note{white-space:pre-wrap;font-size:15px}
+.cal{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:10px 0}
+.cal.today{border-color:var(--plum)}
+.ch{display:flex;justify-content:space-between;align-items:baseline}
+.ch b{font-family:Rubik;font-weight:500;font-size:17px}
+.occ{height:8px;border-radius:5px;background:var(--line);margin:6px 0;overflow:hidden}.occ i{display:block;height:100%;background:var(--band)}
+.occ.over i{background:var(--bad)}
+.stay{font-size:13px;color:var(--mute)}
+.srow{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;min-height:64px;font:inherit;color:var(--ink)}
+.si{flex:none;width:40px;height:40px;border-radius:12px;background:light-dark(#e3edff,#1c2c4a);color:var(--plum);display:grid;place-items:center}
+.si svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st{flex:1;display:flex;flex-direction:column;align-items:flex-start}.st b{font-weight:500;font-size:16px}.st small{color:var(--mute);font-size:13px;text-align:right}
+.sc{color:var(--mute);font-size:22px}
+.lchip{display:inline-flex;align-items:center;gap:4px;background:light-dark(#e3edff,#1c2c4a);color:var(--plum);border-radius:20px;padding:4px 4px 4px 12px;padding-inline:12px 4px;font-size:15px}
+.lx{min-height:30px;width:30px;padding:0;border-radius:50%;border:0;background:transparent;color:var(--plum);font-size:18px}
+.addr{display:flex;gap:8px;margin-top:8px}.addr button{flex:none}
+.sample{font-size:13px;color:var(--mute);text-align:center;margin:8px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="r"><span></span><select class="me" id="me" aria-label="מי משתמשת עכשיו"></select></div>
+<div class="brand" dir="ltr"><span class="en">KHAU</span><span class="dot">•</span><span class="he" lang="he">קאהו</span></div>
+<h1 class="kind">פנסיון</h1>
+<p id="sub"></p><div class="meter"><i id="mt" style="width:0"></i></div></header>
+<main class="wrap" id="app"></main>
+<nav class="tabs" aria-label="ניווט">
+<a href="#today" id="t-today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>היום</span></a>
+<a href="#cal" id="t-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>יומן</span></a>
+<a href="#dogs" id="t-dogs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5 3.5-5 5.5 0 1.5 1.5 2 2.5 2s1.6-.6 2.5-.6 1.5.6 2.5.6 2.5-.5 2.5-2c0-2-2-5.5-5-5.5z"/></svg><span>הכלבים</span></a>
+<a href="#setup" id="t-setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>הגדרות</span></a>
+</nav>
+<div class="dlg" id="dlg"><div class="sheet" id="sheet"></div></div>
+<p class="sample">שלושת הכלבים הם דוגמה. אפשר למחוק אותם בהגדרות.</p>
+<script>
+{
+const KEY='pension-v1';
+const BREEDS=['מעורב','רועה בלגי (מלינואה)','רועה גרמני','לברדור','גולדן רטריבר','האסקי סיבירי','בורדר קולי','אמסטף','פיטבול','קני קורסו','בוקסר','דוברמן','רועה אוסטרלי','ג׳ק ראסל','שיצו','פודל','מלטז','צ׳יוואווה','פינצ׳ר','בולדוג צרפתי','ביגל','כנעני'];
+const ENERGY=[{k:'הליכון',tm:1},{k:'עבודת נשיכה',o:['כרית נשיכה','שרוול','חבל משיכה','טאג'],ph:'כמה סבבים, על מה לשים לב'},{k:'משחקי הבאה',o:['כדור','פריזבי','דאמי','כדור על חבל'],ph:'כמה זריקות, איפה'},{k:'קלמר',o:[],ph:'כמה זמן, איזו עוצמה'},{k:'הרחה',o:['פיזור חטיפים','שטיח הרחה','חיפוש בחצר'],ph:'מה מחביאים'},{k:'עבודת משמעת',o:['ישב','ארצה','הישאר','ליד','ריקול'],ph:'על מה לעבוד, מה עובד אצלו'},{k:'צעצועי העשרה',o:['קונג','משטח ליקוק','פאזל'],ph:'מה ממלאים'},{k:'טיול רגלי',o:[],ph:'לבד או בקבוצה, אורך'},{k:'משחק חברתי',o:[],ph:'עם מי מסתדר'}];
+const OLD={'נשיכה ומשיכה':'עבודת נשיכה','משחק כדור':'משחקי הבאה','עבודת אף וחיפוש':'הרחה','אילוף ותרגול':'עבודת משמעת','משחק עם כלבים':'משחק חברתי','ריצה':'טיול רגלי'};
+const SLOTS={m:'בוקר',n:'צהריים',e:'ערב'};
+const CATS={food:'אוכל',energy:'פריקה',med:'תרופה',other:'אחר'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const T=ds(new Date());
+const addD=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ds(new Date(y,m-1,d+n))};
+const dObj=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const seed={biz:'הפנסיון שלי',bit:'',grace:30,cap:12,lead:30,eve:'20:00',slots:{m:'08:30',n:'13:00',e:'18:30'},team:['אני','העובדת'],me:0,note:{txt:'',by:'',at:0},log:{[T]:[{txt:'לולה לא אכלה טוב אתמול בערב, לשים לב.',by:'אני',at:Date.now()}]},dogs:[
+{id:'d1',name:'באדי',breed:'לברדור',room:'חדר 1',energy:['טיול רגלי','משחקי הבאה'],eDet:{'משחקי הבאה':{o:['כדור'],n:'בחצר הגדולה'}},eSlots:['m','e'],eMin:20,owner:'נועה',phone:'0501234567',food:'Royal Canin מדיום',own:true,amount:'כוס וחצי',notes:'פוחד מרעמים',vax:'2027-03-01',from:addD(T,-2),fromTime:'10:00',to:T,toTime:'17:00',price:120,tasks:[{id:'a1',time:'08:00',title:'ארוחת בוקר',info:'כוס וחצי, בקערה הכחולה',cat:'food'},{id:'a2',time:'09:30',title:'כדור',info:'חצי כדור בתוך קציצה, לוודא שבלע',cat:'med'},{id:'a3',time:'16:00',title:'ארוחת ערב מוקדמת',info:'כוס, לפני היציאה',cat:'food'}]},
+{id:'d2',name:'לולה',breed:'מלטז',room:'חדר 2',energy:['משחק חברתי'],eDet:{'משחק חברתי':{o:[],n:'רק עם כלבים קטנים'}},eSlots:['n'],eMin:15,owner:'אבי',phone:'0527654321',food:'אוכל רטוב, הקופסאות שלה',own:true,amount:'חצי קופסה',notes:'ישנה עם השמיכה שלה',vax:'2026-11-20',from:addD(T,-1),fromTime:'09:00',to:addD(T,2),toTime:'12:00',price:110,tasks:[{id:'b1',time:'07:30',title:'ארוחת בוקר',info:'חצי קופסה, לחמם קצת',cat:'food'},{id:'b3',time:'18:00',title:'ארוחת ערב',info:'חצי קופסה',cat:'food'},{id:'b2',time:'20:00',title:'שמיכה ולילה',info:'השמיכה הורודה מהתיק',cat:'other'}]},
+{id:'d3',name:'רקס',breed:'רועה בלגי (מלינואה)',room:'חצר',energy:['הליכון','עבודת נשיכה','עבודת משמעת'],eDet:{'עבודת נשיכה':{o:['כרית נשיכה','חבל משיכה'],n:'3 סבבים קצרים, לשחרר על פקודה'},'עבודת משמעת':{o:['ליד','ריקול'],n:''}},eSlots:['m','n','e'],eMin:20,tmMin:20,tmLevel:'מהירות 6, בלי שיפוע',owner:'מיכל',phone:'0549988776',food:'מזון הפנסיון',own:false,amount:'2 כוסות',notes:'',vax:'2027-06-10',from:T,fromTime:'11:00',to:addD(T,4),toTime:'18:00',price:130,tasks:[{id:'c1',time:'12:00',title:'ארוחת צהריים',info:'2 כוסות',cat:'food'},{id:'c2',time:'19:00',title:'ארוחת ערב',info:'2 כוסות',cat:'food'}]},
+{id:'d4',name:'שוקו',breed:'מעורב',room:'חדר 3',energy:['הרחה'],eDet:{'הרחה':{o:['שטיח הרחה'],n:''}},eSlots:['m','e'],eMin:15,owner:'דנה',phone:'0505551122',food:'Acana',own:true,amount:'כוס',notes:'',vax:'2027-01-15',from:addD(T,1),fromTime:'09:30',to:addD(T,5),toTime:'16:00',price:120,tasks:[{id:'d4a',time:'08:00',title:'ארוחת בוקר',info:'כוס',cat:'food'}]}
+],done:{},notified:{}};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.dogs)S=structuredClone(seed);
+const def={log:{},price:120,inT:'10:00',outT:'17:00',vaxReq:['כלבת','משושה'],bring:['אוכל לכל השהייה','רצועה וקולר','פנקס חיסונים','שמיכה או צעצוע מהבית'],vet:{name:'',phone:''},grace:30,cap:12,lead:30,eve:'20:00',slots:{m:'08:30',n:'13:00',e:'18:30'},team:['אני','העובדת'],me:0,note:{txt:'',by:'',at:0},done:{},notified:{}};
+for(const k in def)if(S[k]==null)S[k]=structuredClone(def[k]);
+if(!S.biz||S.biz==='הפנסיון שלי')S.biz='קאהו פנסיון';
+if(S.note&&S.note.txt){const nd=ds(new Date(S.note.at||Date.now()));(S.log[nd]=S.log[nd]||[]).push({txt:S.note.txt,by:S.note.by,at:S.note.at||Date.now()});S.note={txt:'',by:'',at:0}}
+for(const d of S.dogs){d.tasks=d.tasks||[];for(const t of d.tasks)if(!t.cat)t.cat=t.food?'food':'other';d.energy=[...new Set((d.energy||[]).map(e=>OLD[e]||e).filter(e=>e!=='שחייה'))];d.eDet=d.eDet||{};d.eSlots=d.eSlots||[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+for(const k of Object.keys(S.done))if(k!==T)delete S.done[k];
+for(const k of Object.keys(S.notified))if(!k.startsWith(T))delete S.notified[k];
+S.done[T]=S.done[T]||{};
+const app=document.getElementById('app'),dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
+const mins=t=>{const[a,b]=(t||'0:0').split(':').map(Number);return a*60+(b||0)};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const inOn=(d,day)=>(!d.from||d.from<=day)&&(!d.to||d.to>=day);
+const who=()=>S.team[S.me]||'אני';
+const phoneIntl=p=>{let x=String(p||'').replace(/\D/g,'');if(x.startsWith('0'))x='972'+x.slice(1);return x};
+const wa=(p,msg)=>'https://wa.me/'+phoneIntl(p)+'?text='+encodeURIComponent(msg);
+const nights=d=>{if(!d.from||!d.to)return 1;return Math.max(1,Math.round((dObj(d.to)-dObj(d.from))/864e5))};
+const fmtDate=s=>s?s.split('-').reverse().slice(0,2).join('/'):'';
+const dayName=s=>s===T?'היום':s===addD(T,1)?'מחר':s===addD(T,2)?'מחרתיים':dObj(s).toLocaleDateString('he-IL',{weekday:'long'});
+const slotOf=t=>mins(t)<720?'m':mins(t)<960?'n':'e';
+function eText(d){return (d.energy||[]).map(k=>{if(k==='הליכון')return 'הליכון'+(d.tmMin?' '+d.tmMin+' דק׳':'')+(d.tmLevel?', '+d.tmLevel:'');const x=(d.eDet||{})[k]||{};const o=(x.o||[]).join(', ');return k+(o?' ('+o+')':'')+(x.n?' · '+x.n:'')}).join(' | ')}
+function energyTasks(d){return (d.eSlots||[]).map(s=>({id:'e-'+s,time:S.slots[s],title:'פריקת אנרגיה',info:(eText(d)||'לפי מה שמתאים לו')+(d.eMin?` · סה״כ ${d.eMin} דקות`:''),cat:'energy'}))}
+function tasksFor(d){return [...d.tasks,...energyTasks(d)].filter(t=>{if(d.from===T&&d.fromTime&&mins(t.time)<mins(d.fromTime))return false;if(d.to===T&&d.toTime&&mins(t.time)>mins(d.toTime))return false;return true})}
+function allToday(){const out=[];for(const d of S.dogs)if(inOn(d,T))for(const t of tasksFor(d))out.push({d,t});return out.sort((a,b)=>mins(a.t.time)-mins(b.t.time))}
+const rec=(d,t)=>S.done[T][d.id+':'+t.id];
+const isLate=(d,t)=>!rec(d,t)&&nowM()>=mins(t.time)+Number(S.grace||0);
+const hhmm=ts=>{const x=new Date(ts);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+function moves(day){const a=[],o=[];for(const d of S.dogs){if(d.from===day)a.push(d);if(d.to===day)o.push(d)}a.sort((x,y)=>mins(x.fromTime)-mins(y.fromTime));o.sort((x,y)=>mins(x.toTime)-mins(y.toTime));return{a,o}}
+function header(){
+const all=allToday(),dn=all.filter(x=>rec(x.d,x.t)).length;
+const dt=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('sub').textContent=dt+' · '+S.dogs.filter(d=>inOn(d,T)).length+' כלבים · '+dn+'/'+all.length+' משימות';
+document.getElementById('mt').style.width=(all.length?dn/all.length*100:0)+'%';
+const me=document.getElementById('me');me.innerHTML=S.team.map((n,i)=>`<option value="${i}" ${i==S.me?'selected':''}>${esc(n)}</option>`).join('');
+me.onchange=()=>{S.me=Number(me.value);save()};
+}
+function movesHtml(){let h='',any=false;
+for(const day of[T,addD(T,1),addD(T,2)]){const{a,o}=moves(day);if(!a.length&&!o.length)continue;any=true;
+h+=`<div class="day">${dayName(day)} · ${fmtDate(day)}</div>`+a.map(d=>`<div class="mv"><span class="pill pi">נכנס ${esc(d.fromTime||'')}</span><span style="flex:1">${esc(d.name)}${d.room?' · '+esc(d.room):''}</span></div>`).join('')+o.map(d=>`<div class="mv"><span class="pill po">יוצא ${esc(d.toTime||'')}</span><span style="flex:1">${esc(d.name)} · ${nights(d)*(Number(d.price)||0)} ₪</span></div>`).join('')}
+return any?h:'<p class="hint">אין הגעות או יציאות ב־3 הימים הקרובים</p>'}
+function viewToday(){
+const all=allToday();const late=all.filter(x=>isLate(x.d,x.t));
+let h='';
+if(late.length)h+=`<div class="alert">${late.length} משימות עוד לא סומנו<ul>${late.map(x=>`<li>${esc(x.t.time)} · ${esc(x.t.title)} ל${esc(x.d.name)}</li>`).join('')}</ul></div>`;
+h+=`<div class="card"><h3>מי נכנס ומי יוצא</h3>${movesHtml()}</div>`;
+const notes=S.log[T]||[];h+=`<div class="card" id="nt"><div style="display:flex;justify-content:space-between;align-items:center"><h3>הערות היום</h3><button class="x" id="ne">+ הערה</button></div>${notes.length?notes.map(n=>`<div class="mv" style="display:block"><div class="note">${esc(n.txt)}</div><div class="tag">${esc(n.by)} · ${hhmm(n.at)}</div></div>`).join(''):'<p class="hint">הודעות אחת לשנייה: מי לא אכל, מה לקנות, מה לבדוק. ההיסטוריה נשמרת בהגדרות.</p>'}</div>`;
+const inDogs=S.dogs.filter(d=>inOn(d,T));
+if(inDogs.length){h+=`<h2 class="sec">לוח הכלבים <small>לחיצה פותחת כרטיס</small></h2><div class="board">`;
+for(const d of inDogs){const ts=tasksFor(d);const cnt=c=>{const x=ts.filter(t=>(c==='other'?!['food','energy'].includes(t.cat):t.cat===c));const due=x.filter(t=>mins(t.time)<=nowM());return{all:x.length,ok:x.filter(t=>rec(d,t)).length,miss:due.filter(t=>!rec(d,t)).length}};
+const f=cnt('food'),e=cnt('energy'),o=cnt('other');const full=ts.length&&ts.every(t=>rec(d,t));
+const line=(lb,c)=>c.all?`<div class="dt"><b>${lb}</b><span class="${c.ok===c.all?'y':c.miss?'n':'w'}">${c.ok}/${c.all}${c.miss?' · חסר':''}</span></div>`:'';
+h+=`<div class="tile ${full?'full':''}" data-id="${esc(d.id)}" tabindex="0"><div class="nm">${esc(d.name)}</div><div class="rm">${esc(d.room||'')}${d.to===T?' · יוצא היום '+esc(d.toTime||''):''}${d.from===T?' · נכנס היום '+esc(d.fromTime||''):''}</div><div class="dots">${line('אוכל',f)}${line('פריקה',e)}${line('שאר',o)}</div></div>`}
+h+=`</div>`}
+if(!all.length){h+=`<div class="empty">אין משימות להיום.<br>הוסיפי כלב ושגרה בלשונית "הכלבים".</div>`;app.innerHTML=h;bindToday();return}
+h+=`<h2 class="sec">השגרה של היום <small>מתאפסת כל בוקר</small></h2>`;
+for(const s of['m','n','e']){const xs=all.filter(x=>slotOf(x.t.time)===s);if(!xs.length)continue;const ok=xs.filter(x=>rec(x.d,x.t)).length;
+h+=`<div class="card round"><div class="rh">${SLOTS[s]}<span>${ok}/${xs.length} בוצעו</span></div>`;
+h+=xs.map(x=>{const r=rec(x.d,x.t),lt=isLate(x.d,x.t);return `<div class="task ${r?'done':''} ${lt?'late':''}" data-k="${esc(x.d.id+':'+x.t.id)}" role="checkbox" aria-checked="${!!r}" tabindex="0"><div class="box">${r?'✓':''}</div><div style="flex:1"><div class="tt"><span class="tm">${esc(x.t.time)}</span> · ${esc(x.d.name)} · ${esc(x.t.title)}<span class="cat c-${esc(x.t.cat)}">${CATS[x.t.cat]||''}</span></div>${x.t.info?`<div class="ti">${esc(x.t.info)}</div>`:''}${r?`<div class="by">✓ ${esc(r.by)} ${hhmm(r.at)}</div>`:''}${lt?'<div class="late-tag">באיחור</div>':''}</div></div>`}).join('')+`</div>`}
+app.innerHTML=h;bindToday();
+}
+function bindToday(){
+app.querySelectorAll('.task').forEach(el=>{const f=()=>{const k=el.dataset.k;if(S.done[T][k])delete S.done[T][k];else S.done[T][k]={at:Date.now(),by:who()};save();render()};el.onclick=f;el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();f()}}});
+app.querySelectorAll('.tile').forEach(el=>{el.onclick=()=>dogView(el.dataset.id);el.onkeydown=e=>{if(e.key==='Enter')dogView(el.dataset.id)}});
+const ne=document.getElementById('ne');if(ne)ne.onclick=()=>addNote(render);
+}
+function viewCal(){
+let h=`<div class="row" style="margin-top:16px"><button class="p" id="cadd">+ הזמנה חדשה</button></div><p class="hint" style="margin-top:8px">14 הימים הקרובים. לחיצה על יום פותחת הזמנה חדשה לתאריך הזה.</p>`;
+for(let i=0;i<14;i++){const day=addD(T,i);const{a,o}=moves(day);const stay=S.dogs.filter(d=>inOn(d,day));const cap=Number(S.cap)||0;const pct=cap?Math.min(100,stay.length/cap*100):0;
+h+=`<div class="cal ${i===0?'today':''}" data-day="${day}" tabindex="0"><div class="ch"><b>${dayName(day)} ${fmtDate(day)}</b><span class="tag">${stay.length} כלבים${cap?` · ${Math.max(0,cap-stay.length)} פנויים`:''}</span></div>${cap?`<div class="occ ${stay.length>cap?'over':''}"><i style="width:${pct}%"></i></div>`:''}
+${a.map(d=>`<div class="mv"><span class="pill pi">נכנס ${esc(d.fromTime||'')}</span>${esc(d.name)}</div>`).join('')}${o.map(d=>`<div class="mv"><span class="pill po">יוצא ${esc(d.toTime||'')}</span>${esc(d.name)}</div>`).join('')}
+${stay.length?`<div class="stay">בפנסיון: ${stay.map(d=>esc(d.name)).join(', ')}</div>`:''}</div>`}
+app.innerHTML=h;
+document.getElementById('cadd').onclick=()=>dogForm(null,T);
+app.querySelectorAll('.cal').forEach(el=>{el.onclick=()=>dogForm(null,el.dataset.day);el.onkeydown=e=>{if(e.key==='Enter')dogForm(null,el.dataset.day)}});
+}
+function viewDogs(){
+let h=`<div class="row" style="margin-top:16px"><button class="p" id="add">+ הוספת כלב</button></div>`;
+if(!S.dogs.length)h+=`<div class="empty">עוד אין כלבים. אפשר להוסיף כמה שרוצים.</div>`;
+const st=d=>inOn(d,T)?0:(d.from>T?1:2);
+const sorted=[...S.dogs].sort((a,b)=>st(a)-st(b)||String(a.from).localeCompare(String(b.from)));
+for(const d of sorted){const vx=d.vax&&d.vax<(d.to||T);
+h+=`<div class="card dog" data-id="${esc(d.id)}" tabindex="0"><div class="av">${esc((d.name||'?')[0])}</div><div style="flex:1"><div class="nm">${esc(d.name)}${d.breed?' <span class="tag">· '+esc(d.breed)+'</span>':''}</div><div class="tag">${['בפנסיון עכשיו','מגיע ב־'+fmtDate(d.from),'יצא'][st(d)]} · ${fmtDate(d.from)}–${fmtDate(d.to)}</div>${vx?'<div class="warn">תוקף החיסון פג לפני סוף השהייה</div>':''}</div></div>`}
+app.innerHTML=h;
+document.getElementById('add').onclick=()=>dogForm();
+app.querySelectorAll('.dog').forEach(el=>{el.onclick=()=>dogView(el.dataset.id);el.onkeydown=e=>{if(e.key==='Enter')dogView(el.dataset.id)}});
+}
+const IC={note:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>',biz:'<path d="M4 10l2-5h12l2 5v10H4z"/><path d="M4 10h16M10 20v-5h4v5"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c3 0 5 2 5 4"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',vet:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',save:'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+function addNote(after){open(`<h2>הערה להיום</h2><label for="nx">מה חשוב שהשנייה תדע?</label><textarea id="nx" rows="4"></textarea><p class="warn" id="nr" aria-live="polite"></p><div class="row"><button class="p" id="ns">שמירה</button><button id="nc">ביטול</button></div>`);
+document.getElementById('nc').onclick=close;document.getElementById('ns').onclick=()=>{const t=document.getElementById('nx').value.trim();if(!t){document.getElementById('nr').textContent='כתבי משהו קודם';return}(S.log[T]=S.log[T]||[]).push({txt:t,by:who(),at:Date.now()});save();close();after()}}
+function viewSetup(){
+const perm=('Notification' in window)?Notification.permission:'none';
+const nCount=Object.values(S.log).reduce((a,x)=>a+x.length,0);
+const rows=[
+['grp','יום־יום'],
+['notes','note','הערות יומיות',nCount?`${(S.log[T]||[]).length} היום · ${nCount} בסך הכול`:'עוד אין הערות'],
+['team','team','הצוות',S.team.join(', ')],
+['grp','העסק'],
+['biz','biz','פרטי העסק ותשלום',`${S.biz} · ${S.price} ₪ ללילה · ${S.bit?'ביט מחובר':'בלי קישור לביט'}`],
+['hours','clock','שעות וסבבים',`קבלה ${S.inT} · שחרור ${S.outT} · ${S.cap} מקומות`],
+['rules','shield','דרישות קבלה',`${S.vaxReq.length} חיסונים · ${S.bring.length} פריטים להביא`],
+['vet','vet','וטרינר חירום',S.vet.phone?`${S.vet.name} · ${S.vet.phone}`:'עוד לא הוגדר'],
+['grp','מערכת'],
+['alerts','bell','התראות',perm==='granted'?'מופעלות':'לא מופעלות'],
+['backup','save','גיבוי ושחזור','הנתונים שמורים רק במכשיר הזה'],
+['reset','trash','מחיקת כל הנתונים','מתחילים מאפס']];
+app.innerHTML=rows.map(r=>r[0]==='grp'?`<h2 class="sec">${r[1]}</h2>`:`<button class="srow" data-s="${r[0]}"><span class="si">${ico(r[1])}</span><span class="st"><b>${esc(r[2])}</b><small>${esc(r[3])}</small></span><span class="sc" aria-hidden="true">‹</span></button>`).join('')+(S.vet.phone?`<div class="row" style="margin-top:16px"><a class="btn" href="tel:${esc(S.vet.phone)}">חיוג לווטרינר: ${esc(S.vet.phone)}</a></div>`:'');
+app.querySelectorAll('.srow').forEach(b=>b.onclick=()=>SEC[b.dataset.s]());
+}
+const g=k=>(document.getElementById(k)?.value||'').trim();
+const done=(msg)=>{save();close();render();};
+const btns='<p class="warn" id="er" aria-live="polite"></p><div class="row"><button class="p" id="ok">שמירה</button><button id="cn">ביטול</button></div>';
+const wire=fn=>{document.getElementById('cn').onclick=close;document.getElementById('ok').onclick=fn};
+function listEditor(id,items,ph){return `<div class="chips" id="${id}">${items.map(x=>`<span class="lchip"><span>${esc(x)}</span><button type="button" class="lx" aria-label="הסרת ${esc(x)}">×</button></span>`).join('')}</div><div class="addr"><input id="${id}-in" placeholder="${esc(ph)}"><button type="button" id="${id}-add">הוספה</button></div>`}
+function bindList(id){const box=document.getElementById(id);const rm=()=>box.querySelectorAll('.lx').forEach(b=>b.onclick=()=>b.parentElement.remove());rm();
+const add=()=>{const i=document.getElementById(id+'-in');const v=i.value.trim();if(!v)return;box.insertAdjacentHTML('beforeend',`<span class="lchip"><span>${esc(v)}</span><button type="button" class="lx" aria-label="הסרה">×</button></span>`);i.value='';rm();i.focus()};
+document.getElementById(id+'-add').onclick=add;document.getElementById(id+'-in').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}}}
+const readList=id=>[...document.querySelectorAll('#'+id+' .lchip span:first-child')].map(x=>x.textContent);
+const SEC={
+notes(){const days=Object.keys(S.log).sort().reverse();open(`<h2>הערות יומיות</h2><p class="hint">כל ההערות נשמרות לפי תאריך. הערות של היום מופיעות גם במסך הבית.</p><div class="row"><button class="p" id="na">+ הערה להיום</button><button id="cn">סגירה</button></div>
+${days.length?days.map(d=>`<div class="day">${dayName(d)} · ${fmtDate(d)}</div>`+S.log[d].map(n=>`<div class="mv" style="display:block"><div class="note">${esc(n.txt)}</div><div class="tag">${esc(n.by)} · ${hhmm(n.at)}</div></div>`).join('')).join(''):'<p class="empty">עוד אין הערות</p>'}`);
+document.getElementById('cn').onclick=close;document.getElementById('na').onclick=()=>addNote(()=>{render();SEC.notes()})},
+team(){open(`<h2>הצוות</h2><p class="hint">מי מסמנת משימות. השם מופיע ליד כל וי ובכל הערה.</p>${listEditor('tm',S.team,'שם חדש')}${btns}`);bindList('tm');
+wire(()=>{const t=readList('tm');if(!t.length){document.getElementById('er').textContent='צריך לפחות שם אחד';return}S.team=t;if(S.me>=t.length)S.me=0;done()})},
+biz(){open(`<h2>פרטי העסק ותשלום</h2><label for="b1">שם העסק (מופיע בהודעות לבעלים)</label><input id="b1" value="${esc(S.biz)}">
+<label for="b2">מחיר ברירת מחדל ללילה (₪)</label><input id="b2" type="number" min="0" value="${esc(S.price)}">
+<label for="b3">קישור הסליקה שלך בביט</label><input id="b3" dir="ltr" placeholder="https://" value="${esc(S.bit)}"><p class="hint" style="margin-top:6px">מצורף לכל בקשת תשלום שנשלחת בוואטסאפ.</p>${btns}`);
+wire(()=>{S.biz=g('b1')||'קאהו פנסיון';S.price=Math.max(0,Number(g('b2'))||0);S.bit=g('b3');done()})},
+hours(){open(`<h2>שעות וסבבים</h2><h3 style="margin-top:6px">שעות קבלה ושחרור</h3><p class="hint">ברירת המחדל לכל הזמנה חדשה.</p><div class="two"><div><label for="h1">קבלת כלבים</label><input type="time" id="h1" value="${esc(S.inT)}"></div><div><label for="h2">שחרור כלבים</label><input type="time" id="h2" value="${esc(S.outT)}"></div></div>
+<label for="h3">כמה מקומות יש בפנסיון</label><input id="h3" type="number" min="0" value="${esc(S.cap)}">
+<h3 style="margin-top:16px">סבבי פריקה</h3><p class="hint">כל כלב מקבל את הסבבים שסומנו בכרטיס שלו.</p><div class="three">${Object.entries(SLOTS).map(([k,v])=>`<div><label for="h-${k}">${v}</label><input type="time" id="h-${k}" value="${esc(S.slots[k])}"></div>`).join('')}</div>${btns}`);
+wire(()=>{S.inT=g('h1')||S.inT;S.outT=g('h2')||S.outT;S.cap=Math.max(0,Number(g('h3'))||0);for(const k in SLOTS)S.slots[k]=g('h-'+k)||S.slots[k];done()})},
+rules(){open(`<h2>דרישות קבלה</h2><h3 style="margin-top:6px">חיסונים חובה</h3>${listEditor('vx',S.vaxReq,'למשל שעלת מכלאות')}
+<h3 style="margin-top:16px">מה הבעלים צריכים להביא</h3>${listEditor('br',S.bring,'למשל תרופות קבועות')}<p class="hint" style="margin-top:8px">הרשימות נכנסות להודעת אישור ההזמנה שנשלחת לבעלים מכרטיס הכלב.</p>${btns}`);bindList('vx');bindList('br');
+wire(()=>{S.vaxReq=readList('vx');S.bring=readList('br');done()})},
+vet(){open(`<h2>וטרינר חירום</h2><p class="hint">מופיע בכרטיס של כל כלב, כדי שבמצב חירום לא יצטרכו לחפש.</p><label for="v1">שם המרפאה או הווטרינר</label><input id="v1" value="${esc(S.vet.name)}"><label for="v2">טלפון</label><input id="v2" inputmode="tel" dir="ltr" value="${esc(S.vet.phone)}">${btns}`);
+wire(()=>{S.vet={name:g('v1'),phone:g('v2')};done()})},
+alerts(){const perm=('Notification' in window)?Notification.permission:'none';open(`<h2>התראות</h2>
+<div class="ed"><b>${perm==='granted'?'התראות מופעלות':'התראות לא מופעלות'}</b><p class="hint">התראות קופצות כשהאפליקציה פתוחה. כשהיא סגורה, מה שפוספס מופיע באדום בפתיחה הבאה.</p>${perm==='default'?'<div class="row"><button id="an">הפעלת התראות</button></div>':''}</div>
+<div class="two"><div><label for="a1">משימה לא סומנה אחרי (דקות)</label><input id="a1" type="number" min="0" step="5" value="${esc(S.grace)}"></div><div><label for="a2">תזכורת לפני כניסה ויציאה (דקות)</label><input id="a2" type="number" min="0" step="5" value="${esc(S.lead)}"></div></div>
+<label for="a3">סיכום ערב: מי מגיע ויוצא מחר</label><input type="time" id="a3" value="${esc(S.eve)}">${btns}`);
+const an=document.getElementById('an');if(an)an.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}SEC.alerts()};
+wire(()=>{S.grace=Math.max(0,Number(g('a1'))||0);S.lead=Math.max(0,Number(g('a2'))||0);S.eve=g('a3')||'20:00';done()})},
+backup(){open(`<h2>גיבוי ושחזור</h2><p class="hint">הנתונים נשמרים רק במכשיר הזה. פעם בשבוע: מעתיקים גיבוי ושולחים לעצמך בוואטסאפ.</p><div class="row"><button class="p" id="bc">העתקת גיבוי</button></div>
+<label for="bi">שחזור: הדביקי כאן גיבוי שהעתקת</label><textarea id="bi" rows="3" dir="ltr"></textarea><div class="row"><button id="br">שחזור מהגיבוי</button><button id="cn">סגירה</button></div><p class="hint" id="bm" aria-live="polite"></p>`);
+const bm=document.getElementById('bm');document.getElementById('cn').onclick=close;
+document.getElementById('bc').onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);bm.textContent='הגיבוי הועתק. הדביקי אותו בהודעה לעצמך.'}catch(e){document.getElementById('bi').value=txt;bm.textContent='לא הצלחתי להעתיק אוטומטית. הגיבוי מופיע בתיבה, העתיקי אותו משם.'}};
+document.getElementById('br').onclick=()=>{try{const x=JSON.parse(document.getElementById('bi').value);if(!x||!Array.isArray(x.dogs))throw 0;S=x;for(const k in def)if(S[k]==null)S[k]=structuredClone(def[k]);S.done[T]=S.done[T]||{};save();render();bm.textContent='שוחזר'}catch(e){bm.textContent='זה לא נראה כמו גיבוי תקין. נסי להעתיק שוב.'}}},
+reset(){open(`<h2>מחיקת כל הנתונים</h2><p class="hint">מוחק את כל הכלבים, המשימות וההערות. ההגדרות נשארות. אי אפשר לבטל, אז כדאי לגבות קודם.</p><div class="row"><button class="p" id="rx">מחיקה</button><button id="cn">ביטול</button></div>`);
+document.getElementById('cn').onclick=close;let arm=false;document.getElementById('rx').onclick=e=>{if(!arm){arm=true;e.target.textContent='בטוחה? לחצי שוב';return}S.dogs=[];S.done={[T]:{}};S.log={};S.notified={};done()}}
+};
+function open(h){sheet.innerHTML=h;dlg.classList.add('on');const f=sheet.querySelector('input,button');if(f)f.focus()}
+function close(){dlg.classList.remove('on')}
+dlg.onclick=e=>{if(e.target===dlg)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function dogForm(id,day){
+const d=S.dogs.find(x=>x.id===id)||{name:'',breed:'',room:'',energy:[],eSlots:['m','e'],eMin:15,owner:'',phone:'',food:'',own:true,amount:'',notes:'',vax:'',from:day||T,fromTime:S.inT,to:addD(day||T,1),toTime:S.outT,price:S.price,tasks:[]};
+open(`<h2>${id?'עריכת '+esc(d.name):'כלב חדש'}</h2>
+<div class="two"><div><label for="f-n">שם הכלב</label><input id="f-n" value="${esc(d.name)}"></div><div><label for="f-r">מקום / חדר</label><input id="f-r" value="${esc(d.room||'')}"></div></div>
+<label for="f-b">גזע</label><input id="f-b" list="breeds" placeholder="רועה בלגי, מעורב, לברדור" value="${esc(d.breed||'')}">
+<datalist id="breeds">${BREEDS.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+<div class="two"><div><label for="f-o">שם הבעלים</label><input id="f-o" value="${esc(d.owner)}"></div><div><label for="f-p">טלפון</label><input id="f-p" inputmode="tel" dir="ltr" value="${esc(d.phone)}"></div></div>
+<div class="two"><div><label for="f-fr">הגעה</label><input type="date" id="f-fr" value="${esc(d.from)}"></div><div><label for="f-ft">בשעה</label><input type="time" id="f-ft" value="${esc(d.fromTime||'')}"></div></div>
+<div class="two"><div><label for="f-to">יציאה</label><input type="date" id="f-to" value="${esc(d.to)}"></div><div><label for="f-tt">בשעה</label><input type="time" id="f-tt" value="${esc(d.toTime||'')}"></div></div>
+<label>איך הוא פורק אנרגיה</label><div class="chips" id="f-en">${ENERGY.map(e=>`<label class="tg"><input type="checkbox" value="${esc(e.k)}" ${(d.energy||[]).includes(e.k)?'checked':''}>${esc(e.k)}</label>`).join('')}</div>
+<div id="f-ed">${ENERGY.map(e=>{const x=(d.eDet||{})[e.k]||{};const on=(d.energy||[]).includes(e.k);return `<div class="ed" data-k="${esc(e.k)}" style="display:${on?'block':'none'}"><b>${esc(e.k)}</b>${e.tm?`<div class="two"><div><label>כמה דקות</label><input type="number" class="tmm" min="0" step="5" value="${esc(d.tmMin||'')}"></div><div><label>באיזו רמה</label><input class="tml" placeholder="מהירות 5, שיפוע 2" value="${esc(d.tmLevel||'')}"></div></div>`:`${e.o.length?`<div class="chips">${e.o.map(o=>`<label class="tg sm"><input type="checkbox" value="${esc(o)}" ${(x.o||[]).includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`:''}<input class="en" style="margin-top:8px" placeholder="${esc(e.ph)}" value="${esc(x.n||'')}">`}</div>`}).join('')}</div>
+<label>מתי לפרוק (נכנס לשגרה אוטומטית)</label><div class="chips" id="f-sl">${Object.entries(SLOTS).map(([k,v])=>`<label class="tg"><input type="checkbox" value="${k}" ${(d.eSlots||[]).includes(k)?'checked':''}>${v} ${esc(S.slots[k])}</label>`).join('')}</div>
+<label for="f-em">כמה דקות כל פריקה</label><input type="number" id="f-em" min="0" step="5" value="${esc(d.eMin||'')}">
+<label for="f-f">סוג האוכל</label><input id="f-f" placeholder="Royal Canin, אוכל רטוב, מזון הפנסיון" value="${esc(d.food)}">
+<div class="chips"><label class="tg"><input type="radio" name="own" id="f-w" ${d.own?'checked':''}>הבעלים הביאו אוכל</label><label class="tg"><input type="radio" name="own" ${d.own?'':'checked'}>אוכל של הפנסיון</label></div>
+<label for="f-a">כמות לארוחה</label><input id="f-a" value="${esc(d.amount)}">
+<div class="two"><div><label for="f-v">תוקף חיסון כלבת</label><input type="date" id="f-v" value="${esc(d.vax)}"></div><div><label for="f-pr">מחיר ללילה (₪)</label><input type="number" id="f-pr" min="0" value="${esc(d.price)}"></div></div>
+<label for="f-no">הערות ואופי</label><textarea id="f-no" rows="2">${esc(d.notes)}</textarea>
+<p class="warn" id="f-er" aria-live="polite"></p>
+<div class="row"><button class="p" id="f-s">שמירה</button><button id="f-c">ביטול</button></div>`);
+sheet.querySelectorAll('#f-en input').forEach(i=>i.onchange=()=>{[...sheet.querySelectorAll('.ed')].find(b=>b.dataset.k===i.value).style.display=i.checked?'block':'none'});
+const nm=document.getElementById('f-n'),er=document.getElementById('f-er');nm.oninput=()=>er.textContent='';
+document.getElementById('f-c').onclick=close;
+document.getElementById('f-s').onclick=()=>{const v=k=>document.getElementById(k).value.trim();if(!v('f-n')){er.textContent='צריך לכתוב את שם הכלב';nm.focus();return}
+if(v('f-fr')&&v('f-to')&&v('f-to')<v('f-fr')){er.textContent='תאריך היציאה לפני תאריך ההגעה';return}
+Object.assign(d,{name:v('f-n'),room:v('f-r'),breed:v('f-b'),owner:v('f-o'),phone:v('f-p'),from:v('f-fr'),fromTime:v('f-ft'),to:v('f-to'),toTime:v('f-tt'),energy:[...sheet.querySelectorAll('#f-en input:checked')].map(i=>i.value),eDet:Object.fromEntries([...sheet.querySelectorAll('.ed')].filter(b=>!b.querySelector('.tmm')).map(b=>[b.dataset.k,{o:[...b.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value),n:(b.querySelector('.en')||{}).value?.trim()||''}])),tmMin:Number(sheet.querySelector('.tmm').value)||0,tmLevel:sheet.querySelector('.tml').value.trim(),eSlots:[...sheet.querySelectorAll('#f-sl input:checked')].map(i=>i.value),eMin:Number(v('f-em'))||0,food:v('f-f'),amount:v('f-a'),own:document.getElementById('f-w').checked,vax:v('f-v'),price:Number(v('f-pr'))||0,notes:v('f-no')});
+if(!id){d.id=uid();S.dogs.push(d)}save();close();render();if(!id)dogView(d.id)};
+}
+const gcal=d=>{const f=(s,t)=>s.replace(/-/g,'')+'T'+(t||'09:00').replace(':','')+'00';return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('פנסיון: '+d.name)+'&dates='+f(d.from,d.fromTime)+'/'+f(d.to,d.toTime)+'&details='+encodeURIComponent(`בעלים: ${d.owner} ${d.phone}\nאוכל: ${d.food} ${d.amount}\n${d.notes||''}`)};
+function dogView(id){
+const d=S.dogs.find(x=>x.id===id);if(!d)return;
+const total=nights(d)*(Number(d.price)||0);
+const payMsg=`היי ${d.owner||''}, כאן ${S.biz}.\nהשהייה של ${d.name}: ${fmtDate(d.from)}–${fmtDate(d.to)} (${nights(d)} לילות).\nסה״כ לתשלום: ${total} ₪.${S.bit?'\nלתשלום בביט: '+S.bit:''}\nתודה!`;
+const ts=inOn(d,T)?tasksFor(d):[];const dn=ts.filter(t=>rec(d,t));
+const upd=`היי ${d.owner||''}, עדכון מ${S.biz} על ${d.name}:\n${dn.length?dn.map(t=>'✓ '+t.title+(t.cat==='energy'?' ('+t.info+')':'')).join('\n'):'הכול בסדר אצלנו'}\nמצרפת תמונה 🐾`;
+const conf=`היי ${d.owner||''}, אישור הזמנה ל${d.name} ב${S.biz}:\nהגעה: ${dayName(d.from)} ${fmtDate(d.from)} ב־${d.fromTime||S.inT}\nיציאה: ${dayName(d.to)} ${fmtDate(d.to)} ב־${d.toTime||S.outT}\nמחיר: ${total} ₪ (${nights(d)} לילות)${S.bring.length?'\n\nמה להביא:\n'+S.bring.map(x=>'• '+x).join('\n'):''}${S.vaxReq.length?'\n\nחיסונים בתוקף: '+S.vaxReq.join(', '):''}\nמחכות לראות אותו!`;
+const en=d.energy||[];
+open(`<h2>${esc(d.name)}</h2><p class="hint">${d.breed?esc(d.breed)+' · ':''}${d.room?esc(d.room)+' · ':''}${esc(d.owner)} · <span dir="ltr">${esc(d.phone)}</span></p>
+<div class="card"><span class="pill pi">נכנס</span> ${dayName(d.from)} ${fmtDate(d.from)} ${esc(d.fromTime||'')} &nbsp; <span class="pill po">יוצא</span> ${dayName(d.to)} ${fmtDate(d.to)} ${esc(d.toTime||'')}
+<div class="row"><a class="btn" href="${esc(gcal(d))}" target="_blank" rel="noopener">הוספה ליומן גוגל</a></div></div>
+${d.vax&&d.vax<(d.to||T)?'<p class="warn">תוקף החיסון פג ב־'+esc(fmtDate(d.vax))+'</p>':''}
+<div class="card"><b>אוכל:</b> ${esc(d.food||'לא צוין')} · ${esc(d.amount||'')} · ${d.own?'הבעלים הביאו':'של הפנסיון'}<br><b>פריקה:</b> ${en.length?esc(eText(d)):'לא צוין'}<br><b>סבבים:</b> ${(d.eSlots||[]).map(s=>SLOTS[s]+' '+esc(S.slots[s])).join(', ')||'בלי סבבים'}${d.eMin?' · '+d.eMin+' דקות':''}${d.notes?'<br><b>הערות:</b> '+esc(d.notes):''}</div>
+<h3 style="margin-top:16px">השגרה של ${esc(d.name)}</h3><p class="hint">סבבי הפריקה נכנסים אוטומטית. כאן מוסיפים אוכל, תרופות וכל השאר.</p>
+<div class="card">${[...d.tasks,...energyTasks(d)].sort((a,b)=>mins(a.time)-mins(b.time)).map(t=>`<div class="ln"><b class="tm">${esc(t.time)}</b><div style="flex:1">${esc(t.title)}<span class="cat c-${esc(t.cat)}">${CATS[t.cat]||''}</span><div class="ti">${esc(t.info)}</div></div>${String(t.id).startsWith('e-')?'':`<button class="x" data-del="${esc(t.id)}" aria-label="מחיקת ${esc(t.title)}">מחיקה</button>`}</div>`).join('')||'<p class="hint">עוד אין משימות</p>'}</div>
+<div class="card"><h3>משימה חדשה</h3>
+<div class="two"><div><label for="n-t">שעה</label><input type="time" id="n-t" value="08:00"></div><div><label for="n-c">סוג</label><select id="n-c">${Object.entries(CATS).filter(([k])=>k!=='energy').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
+<label for="n-ti">מה צריך לעשות</label><input id="n-ti" placeholder="ארוחת בוקר">
+<label for="n-i">הוראה מדויקת</label><input id="n-i" placeholder="כוס וחצי, בקערה הכחולה">
+<p class="warn" id="n-er" aria-live="polite"></p><div class="row"><button class="p" id="n-s">הוספה לשגרה</button></div></div>
+<div class="row"><a class="btn" href="${esc(wa(d.phone,conf))}" target="_blank" rel="noopener">אישור הזמנה לבעלים</a><a class="btn p" href="${esc(wa(d.phone,payMsg))}" target="_blank" rel="noopener">בקשת תשלום · ${total} ₪</a><a class="btn" href="${esc(wa(d.phone,upd))}" target="_blank" rel="noopener">עדכון לבעלים</a></div>
+${S.bit?'':'<p class="hint" style="margin-top:6px">כדי לצרף קישור לביט, הוסיפי אותו בהגדרות.</p>'}
+${S.vet.phone?`<p class="hint" style="margin-top:10px">וטרינר חירום: ${esc(S.vet.name)} · <a href="tel:${esc(S.vet.phone)}" dir="ltr">${esc(S.vet.phone)}</a></p>`:''}
+<div class="row"><button id="d-e">עריכת פרטים</button><button id="d-x">מחיקת הכלב</button><button id="d-c">סגירה</button></div>`);
+document.getElementById('n-ti').oninput=()=>document.getElementById('n-er').textContent='';
+document.getElementById('n-s').onclick=()=>{const ti=document.getElementById('n-ti').value.trim(),tm=document.getElementById('n-t').value;if(!ti||!tm){document.getElementById('n-er').textContent='צריך שעה ומה לעשות';return}
+d.tasks.push({id:uid(),time:tm,title:ti,info:document.getElementById('n-i').value.trim(),cat:document.getElementById('n-c').value});save();render();dogView(id)};
+sheet.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{d.tasks=d.tasks.filter(t=>t.id!==b.dataset.del);save();render();dogView(id)});
+document.getElementById('d-e').onclick=()=>dogForm(id);
+document.getElementById('d-c').onclick=close;
+let arm=false;document.getElementById('d-x').onclick=e=>{if(!arm){arm=true;e.target.textContent='לחצי שוב למחיקה';return}S.dogs=S.dogs.filter(x=>x.id!==id);save();close();render()};
+}
+function notify(key,title,body){if(S.notified[T+':'+key])return;S.notified[T+':'+key]=1;save();
+try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body})}catch(e){}
+try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function checkAlerts(){
+const n=nowM();
+const late=allToday().filter(x=>isLate(x.d,x.t)&&!S.notified[T+':late:'+x.d.id+':'+x.t.id]);
+if(late.length){for(const x of late)S.notified[T+':late:'+x.d.id+':'+x.t.id]=1;save();notify('late'+n,'משימות שעוד לא סומנו',late.map(x=>x.t.time+' '+x.t.title+' ל'+x.d.name).join('\n'))}
+const{a,o}=moves(T);
+for(const d of a)if(d.fromTime&&n>=mins(d.fromTime)-Number(S.lead||0)&&n<mins(d.fromTime)+60)notify('in:'+d.id,d.name+' מגיע ב־'+d.fromTime,'לבדוק פנקס חיסונים ולקבל את האוכל שלו'+(d.room?' · '+d.room:''));
+for(const d of o)if(d.toTime&&n>=mins(d.toTime)-Number(S.lead||0)&&n<mins(d.toTime)+60)notify('out:'+d.id,d.name+' יוצא ב־'+d.toTime,'לארוז את הדברים שלו ולגבות '+nights(d)*(Number(d.price)||0)+' ₪');
+if(n>=420&&(a.length||o.length))notify('morning','בוקר טוב: מה קורה היום',[...a.map(d=>'נכנס '+d.name+' '+(d.fromTime||'')),...o.map(d=>'יוצא '+d.name+' '+(d.toTime||''))].join('\n'));
+const tm=moves(addD(T,1));if(n>=mins(S.eve)&&(tm.a.length||tm.o.length))notify('eve','מחר בפנסיון',[...tm.a.map(d=>'נכנס '+d.name+' '+(d.fromTime||'')),...tm.o.map(d=>'יוצא '+d.name+' '+(d.toTime||''))].join('\n'));
+}
+function render(){
+const v=['today','cal','dogs','setup'].includes(location.hash.slice(1))?location.hash.slice(1):'today';
+for(const t of['today','cal','dogs','setup'])document.getElementById('t-'+t).classList.toggle('on',t===v);
+header();
+({today:viewToday,cal:viewCal,dogs:viewDogs,setup:viewSetup})[v]();
+}
+window.addEventListener('hashchange',render);
+setInterval(()=>{checkAlerts();if(!dlg.classList.contains('on')&&(location.hash||'#today')==='#today')render()},30000);
+render();checkAlerts();
+}
+</script>
+</body>
+</html>
